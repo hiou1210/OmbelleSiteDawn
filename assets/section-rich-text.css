@@ -41,6 +41,10 @@
   }
 }
 
+.rich-text__blocks.rich-text__blocks--wide {
+  max-width: none;
+}
+
 .rich-text__blocks * {
   overflow-wrap: break-word;
 }

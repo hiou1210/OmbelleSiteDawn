@@ -69,6 +69,7 @@
         "content_alignment": "center",
         "color_scheme": "scheme-1",
         "full_width": true,
+        "wide_content": true,
         "padding_top": 20,
         "padding_bottom": 20
       }
