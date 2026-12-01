@@ -69,6 +69,19 @@
   display: inline-block;
 }
 
+/* Badge « Appelez-nous » : remplace le badge « Épuisé » */
+.price .price__badge-call-us {
+  display: none;
+}
+
+.price--sold-out.price--call-us .price__badge-call-us {
+  display: inline-block;
+}
+
+.price--sold-out.price--call-us .price__badge-sold-out {
+  display: none;
+}
+
 .volume-pricing--sale-badge .price__badge-sale {
   margin-left: 0.5rem;
 }

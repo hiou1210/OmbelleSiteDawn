@@ -218,6 +218,9 @@
         },
         "sold_out_badge_color_scheme": {
           "label": "Nuancier de couleurs du badge de rupture de stock"
+        },
+        "call_us_badge_color_scheme": {
+          "label": "Nuancier de couleurs du badge « Appelez-nous »"
         }
       }
     },

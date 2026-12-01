@@ -108,6 +108,7 @@
   "products": {
     "product": {
       "add_to_cart": "Add to cart",
+      "call_to_order": "Call us",
       "choose_options": "Choose options",
       "choose_product_options": "Choose options for {{ product_name }}",
       "description": "Description",

@@ -109,6 +109,7 @@
   "products": {
     "product": {
       "add_to_cart": "Ajouter au panier",
+      "call_to_order": "Appelez-nous",
       "description": "Description",
       "on_sale": "Promotion",
       "product_variants": "Variantes de produits",

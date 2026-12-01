@@ -23,10 +23,20 @@
       if block.settings.show_dynamic_checkout and gift_card_recipient_feature_active == false
         assign show_dynamic_checkout = true
       endif
+
+      comment
+        Produit « Appelez-nous » : quand la variante est épuisée, le formulaire d'achat est masqué en CSS
+        (voir section-main-product.css). L'état « désactivé » du bouton est géré par product-info.js.
+      endcomment
+      assign call_us_meta = product.metafields.custom.call_us_display_when_out_of_stock
+      assign call_us_enabled = false
+      if call_us_meta == true or call_us_meta == 'true'
+        assign call_us_enabled = true
+      endif
     -%}
 
     <product-form
-      class="product-form"
+      class="product-form{% if call_us_enabled %} product-form--call-us{% endif %}"
       data-hide-errors="{{ gift_card_recipient_feature_active }}"
       data-section-id="{{ section.id }}"
     >

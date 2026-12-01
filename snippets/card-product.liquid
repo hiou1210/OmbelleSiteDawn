@@ -42,6 +42,17 @@
     if ratio == 0 or ratio == null
       assign ratio = 1
     endif
+
+    comment
+      "Appelez-nous" : produit épuisé dont le métachamp custom.call_us_display_when_out_of_stock est activé.
+    endcomment
+    assign call_us = false
+    if card_product.available == false
+      assign call_us_meta = card_product.metafields.custom.call_us_display_when_out_of_stock
+      if call_us_meta == true or call_us_meta == 'true'
+        assign call_us = true
+      endif
+    endif
   -%}
 
   <product-component view-event-payload="{{ card_product | standard_event_data: 'view', context: product_view_context | escape }}">
@@ -131,7 +142,14 @@
               </h3>
             </div>
             <div class="card__badge {{ settings.badge_position }}">
-              {%- if card_product.available == false -%}
+              {%- if call_us -%}
+                <span
+                  id="NoMediaStandardBadge-{{ section_id }}-{{ card_product.id }}"
+                  class="badge badge--bottom-left color-{{ settings.call_us_badge_color_scheme }}"
+                >
+                  {{- 'products.product.call_to_order' | t -}}
+                </span>
+              {%- elsif card_product.available == false -%}
                 <span
                   id="NoMediaStandardBadge-{{ section_id }}-{{ card_product.id }}"
                   class="badge badge--bottom-left color-{{ settings.sold_out_badge_color_scheme }}"
@@ -555,7 +573,14 @@
             {% endif %}
           {% endif %}
           <div class="card__badge {{ settings.badge_position }}">
-            {%- if card_product.available == false -%}
+            {%- if call_us -%}
+              <span
+                id="Badge-{{ section_id }}-{{ card_product.id }}"
+                class="badge badge--bottom-left color-{{ settings.call_us_badge_color_scheme }}"
+              >
+                {{- 'products.product.call_to_order' | t -}}
+              </span>
+            {%- elsif card_product.available == false -%}
               <span
                 id="Badge-{{ section_id }}-{{ card_product.id }}"
                 class="badge badge--bottom-left color-{{ settings.sold_out_badge_color_scheme }}"

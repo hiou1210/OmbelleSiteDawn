@@ -37,6 +37,14 @@
   if target == product and product.price_varies
     assign money_price = 'products.product.price.from_price_html' | t: price: money_price
   endif
+
+  assign call_us = false
+  if show_badges and available == false and product
+    assign call_us_meta = product.metafields.custom.call_us_display_when_out_of_stock
+    if call_us_meta == true or call_us_meta == 'true'
+      assign call_us = true
+    endif
+  endif
 -%}
 
 {%- unless target == null and placeholder == null -%}
@@ -49,6 +57,7 @@
       {%- if compare_at_price > price and product.quantity_price_breaks_configured? %} volume-pricing--sale-badge{% endif -%}
       {%- if product.price_varies == false and product.compare_at_price_varies %} price--no-compare{% endif -%}
       {%- if show_badges %} price--show-badge{% endif -%}
+      {%- if call_us %} price--call-us{% endif -%}
     "
   >
     <div class="price__container">
@@ -119,6 +128,12 @@
       <span class="badge price__badge-sold-out color-{{ settings.sold_out_badge_color_scheme }}">
         {{ 'products.product.sold_out' | t }}
       </span>
+
+      {%- if call_us -%}
+        <span class="badge price__badge-call-us color-{{ settings.call_us_badge_color_scheme }}">
+          {{ 'products.product.call_to_order' | t }}
+        </span>
+      {%- endif -%}
     {%- endif -%}
   </div>
 {% endunless %}

@@ -489,11 +489,11 @@
                     product_form_id: product_form_id
                   %}
                 {%- when 'vase_picker' -%}
-                  <div {{ block.shopify_attributes }}>
+                  <div class="product-form__extra" {{ block.shopify_attributes }}>
                     {%- render 'product-vase-picker', product: product, product_form_id: product_form_id -%}
                   </div>
                 {%- when 'line_properties' -%}
-                  <div {{ block.shopify_attributes }}>
+                  <div class="product-form__extra" {{ block.shopify_attributes }}>
                     {%- render 'product-line-properties',
                       product: product,
                       product_form_id: product_form_id,

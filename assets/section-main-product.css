@@ -199,6 +199,13 @@ product-info {
   opacity: 0.5;
 }
 
+/* Produit « Appelez-nous » épuisé : on masque le formulaire d'achat (bouton, quantité, options de ligne) */
+.product-form--call-us:has(.product-form__submit[disabled]),
+.product__info-container:has(.product-form--call-us .product-form__submit[disabled]) .product-form__quantity,
+.product__info-container:has(.product-form--call-us .product-form__submit[disabled]) .product-form__extra {
+  display: none;
+}
+
 @media screen and (forced-colors: active) {
   .product-form__submit[aria-disabled='true'] {
     color: Window;
