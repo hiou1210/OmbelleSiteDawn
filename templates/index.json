@@ -629,6 +629,23 @@
         "show_text_below": true,
         "accessibility_info": "Témoignages de nos clients"
       }
+    },
+    "video_ihrfn8": {
+      "type": "video",
+      "name": "t:sections.video.presets.name",
+      "settings": {
+        "heading": "Vidéo",
+        "heading_tag": "h2",
+        "heading_size": "h1",
+        "enable_video_looping": true,
+        "video": "shopify://files/videos/ombelle-animation.mp4",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "description": "",
+        "full_width": false,
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
     }
   },
   "order": [
@@ -638,6 +655,7 @@
     "image-text-1-2",
     "image_with_text_overlay_67B6gQ",
     "c2dc6f10-4b06-4207-a2f2-0579ee1daf2a",
-    "f4e2ed0b-7eed-47fc-9559-9bc08ddb8408"
+    "f4e2ed0b-7eed-47fc-9559-9bc08ddb8408",
+    "video_ihrfn8"
   ]
 }
