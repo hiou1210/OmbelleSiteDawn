@@ -30,7 +30,7 @@
         "buttons_gywJtq": {
           "type": "buttons",
           "settings": {
-            "button_label_1": "Découvrir",
+            "button_label_1": "Voir nos bouquets",
             "button_link_1": "shopify://collections/bouquets-et-creations",
             "button_style_secondary_1": true,
             "button_label_2": "",
