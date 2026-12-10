@@ -55,7 +55,7 @@
         "image_overlay_opacity": 10,
         "desktop_content_position": "middle-left",
         "desktop_content_alignment": "center",
-        "show_text_box": true,
+        "show_text_box": false,
         "color_scheme": "scheme-1",
         "mobile_content_alignment": "center",
         "show_text_below": true
