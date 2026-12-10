@@ -1,0 +1,129 @@
+.video-banner__media {
+  overflow: hidden;
+}
+
+.video-banner__video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-banner__media > img,
+.video-banner__media > svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The video is purely decorative: never intercept clicks meant for the text. */
+.video-banner__video {
+  pointer-events: none;
+}
+
+/* Mobile image: replaces the video on small screens */
+.video-banner__mobile-image {
+  display: none;
+}
+
+@media screen and (max-width: 749px) {
+  .video-banner--has-mobile-image .video-banner__video,
+  .video-banner--has-mobile-image .video-banner__toggle {
+    display: none;
+  }
+
+  .video-banner--has-mobile-image .video-banner__mobile-image {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* Pause / play button */
+.video-banner__toggle {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 0;
+  border: 0.1rem solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.video-banner__toggle:hover {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.video-banner__toggle:focus-visible {
+  outline: 0.2rem solid #fff;
+  outline-offset: 0.2rem;
+  box-shadow: 0 0 0 0.4rem rgba(0, 0, 0, 0.6);
+}
+
+.video-banner__toggle--top-left {
+  top: 1.5rem;
+  left: 1.5rem;
+}
+
+.video-banner__toggle--top-right {
+  top: 1.5rem;
+  right: 1.5rem;
+}
+
+.video-banner__toggle--bottom-left {
+  bottom: 1.5rem;
+  left: 1.5rem;
+}
+
+.video-banner__toggle--bottom-right {
+  bottom: 1.5rem;
+  right: 1.5rem;
+}
+
+.video-banner__icon--play,
+.video-banner--paused .video-banner__icon--pause {
+  display: none;
+}
+
+.video-banner--paused .video-banner__icon--play {
+  display: block;
+}
+
+/* On mobile with text below the video, the media block is in normal flow:
+   keep the button inside the video area rather than over the text. */
+@media screen and (max-width: 749px) {
+  .banner--mobile-bottom .video-banner__toggle--bottom-left,
+  .banner--mobile-bottom .video-banner__toggle--bottom-right {
+    bottom: auto;
+    top: 1.5rem;
+  }
+
+  .banner--mobile-bottom .video-banner__toggle--top-left,
+  .banner--mobile-bottom .video-banner__toggle--bottom-left {
+    left: 1.5rem;
+    right: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-banner__toggle {
+    transition: none;
+  }
+}

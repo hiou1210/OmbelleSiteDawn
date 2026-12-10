@@ -1,0 +1,500 @@
+{{ 'section-image-banner.css' | asset_url | stylesheet_tag }}
+{{ 'section-video-banner.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #Banner-{{ section.id }}::after {
+    opacity: {{ section.settings.image_overlay_opacity | divided_by: 100.0 }};
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign video = section.settings.video
+  assign poster = section.settings.poster
+  if poster == blank and video != blank
+    assign poster = video.preview_image
+  endif
+  assign mobile_image = section.settings.mobile_image
+-%}
+
+<div
+  id="Banner-{{ section.id }}"
+  class="banner video-banner banner--content-align-{{ section.settings.desktop_content_alignment }} banner--content-align-mobile-{{ section.settings.mobile_content_alignment }} banner--{{ section.settings.banner_height }}{% if section.settings.show_text_below %} banner--mobile-bottom{% endif %}{% if section.settings.show_text_box == false %} banner--desktop-transparent{% endif %}{% if mobile_image != blank and video != blank %} video-banner--has-mobile-image{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+  data-video-banner
+  {% if mobile_image != blank and video != blank %}data-mobile-image{% endif %}
+>
+  <div class="banner__media media video-banner__media{% if video == blank and poster == blank %} placeholder{% endif %}">
+    {%- if video != blank -%}
+      {%- comment -%}
+        With a mobile image, the video is not loaded or started by the browser itself:
+        the script below starts it on larger screens only, so phones never download it.
+      {%- endcomment -%}
+      <video
+        class="video-banner__video"
+        {% if mobile_image == blank %}autoplay{% endif %}
+        muted
+        loop
+        playsinline
+        preload="{% if mobile_image != blank %}none{% else %}auto{% endif %}"
+        {% if poster != blank %}
+          poster="{{ poster | image_url: width: 1920 }}"
+        {% endif %}
+        aria-hidden="true"
+        tabindex="-1"
+        data-video-banner-video
+      >
+        {%- for source in video.sources -%}
+          <source src="{{ source.url }}" type="{{ source.mime_type }}">
+        {%- endfor -%}
+        {%- if poster != blank -%}
+          {{ poster | image_url: width: 1920 | image_tag: loading: 'eager' }}
+        {%- endif -%}
+      </video>
+      {%- if mobile_image != blank -%}
+        {{
+          mobile_image
+          | image_url: width: 1500
+          | image_tag:
+            class: 'video-banner__mobile-image',
+            widths: '375, 550, 750, 1100, 1500',
+            sizes: '100vw',
+            fetchpriority: 'high'
+        }}
+      {%- endif -%}
+    {%- elsif poster != blank -%}
+      {{
+        poster
+        | image_url: width: 3840
+        | image_tag:
+          widths: '750, 1100, 1500, 1780, 2000, 3000, 3840',
+          sizes: '100vw',
+          fetchpriority: 'high'
+      }}
+    {%- else -%}
+      {{ 'hero-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </div>
+
+  {%- if video != blank and section.settings.show_pause_button -%}
+    <button
+      type="button"
+      class="video-banner__toggle video-banner__toggle--{{ section.settings.pause_button_position }}"
+      aria-pressed="false"
+      aria-label="Mettre la vidéo en pause"
+      data-label-pause="Mettre la vidéo en pause"
+      data-label-play="Lire la vidéo"
+      data-video-banner-toggle
+    >
+      <svg class="video-banner__icon video-banner__icon--pause" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20">
+        <path fill="currentColor" d="M6 5h4v14H6zM14 5h4v14h-4z"/>
+      </svg>
+      <svg class="video-banner__icon video-banner__icon--play" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20">
+        <path fill="currentColor" d="M7 4.5v15l12-7.5z"/>
+      </svg>
+    </button>
+  {%- endif -%}
+
+  <div class="banner__content banner__content--{{ section.settings.desktop_content_position }} page-width{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    <div class="banner__box content-container content-container--full-width-mobile color-{{ section.settings.color_scheme }} gradient">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'heading' -%}
+            {%- assign heading_tag = 'h2' -%}
+            {%- if block.settings.heading_is_h1 -%}
+              {%- assign heading_tag = 'h1' -%}
+            {%- endif -%}
+            <{{ heading_tag }}
+              class="banner__heading inline-richtext {{ block.settings.heading_size }}"
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.heading }}
+            </{{ heading_tag }}>
+          {%- when 'text' -%}
+            <div class="banner__text rte {{ block.settings.text_style }}" {{ block.shopify_attributes }}>
+              <p>{{ block.settings.text }}</p>
+            </div>
+          {%- when 'buttons' -%}
+            <div
+              class="banner__buttons{% if block.settings.button_label_1 != blank and block.settings.button_label_2 != blank %} banner__buttons--multiple{% endif %}"
+              {{ block.shopify_attributes }}
+            >
+              {%- if block.settings.button_label_1 != blank -%}
+                <a
+                  {% if block.settings.button_link_1 == blank %}
+                    role="link" aria-disabled="true"
+                  {% else %}
+                    href="{{ block.settings.button_link_1 }}"
+                  {% endif %}
+                  class="button{% if block.settings.button_style_secondary_1 %} button--secondary{% else %} button--primary{% endif %}"
+                >
+                  {{- block.settings.button_label_1 | escape -}}
+                </a>
+              {%- endif -%}
+              {%- if block.settings.button_label_2 != blank -%}
+                <a
+                  {% if block.settings.button_link_2 == blank %}
+                    role="link" aria-disabled="true"
+                  {% else %}
+                    href="{{ block.settings.button_link_2 }}"
+                  {% endif %}
+                  class="button{% if block.settings.button_style_secondary_2 %} button--secondary{% else %} button--primary{% endif %}"
+                >
+                  {{- block.settings.button_label_2 | escape -}}
+                </a>
+              {%- endif -%}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('Banner-{{ section.id }}');
+    if (!root) return;
+    var video = root.querySelector('[data-video-banner-video]');
+    if (!video) return;
+    var toggle = root.querySelector('[data-video-banner-toggle]');
+    var hasMobileImage = root.hasAttribute('data-mobile-image');
+    var mobileQuery = window.matchMedia('(max-width: 749px)');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    // True when phones show the image instead of the video.
+    function imageOnly() {
+      return hasMobileImage && mobileQuery.matches;
+    }
+
+    function tryPlay() {
+      if (imageOnly() || reduceMotion.matches) return;
+      video.muted = true;
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+
+    function sync() {
+      if (!toggle) return;
+      var paused = video.paused;
+      toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      toggle.setAttribute('aria-label', paused ? toggle.dataset.labelPlay : toggle.dataset.labelPause);
+      root.classList.toggle('video-banner--paused', paused);
+    }
+
+    var userPaused = false;
+
+    // Respect "reduce motion" (show the poster) and the mobile image-only mode
+    // (the video is never started, so it is never downloaded).
+    if (reduceMotion.matches) {
+      video.removeAttribute('autoplay');
+      video.pause();
+    } else {
+      tryPlay();
+    }
+
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+
+    if (toggle) {
+      toggle.addEventListener('click', function () {
+        if (video.paused) {
+          userPaused = false;
+          video.play();
+        } else {
+          userPaused = true;
+          video.pause();
+        }
+      });
+    }
+
+    // Crossing the mobile breakpoint (rotation, resize): stop or start the video accordingly.
+    function onBreakpointChange() {
+      if (imageOnly()) {
+        video.pause();
+      } else if (!userPaused) {
+        tryPlay();
+      }
+    }
+    if (mobileQuery.addEventListener) {
+      mobileQuery.addEventListener('change', onBreakpointChange);
+    } else if (mobileQuery.addListener) {
+      mobileQuery.addListener(onBreakpointChange);
+    }
+
+    // Save battery/bandwidth: pause when scrolled out of view, unless the user paused it.
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            if (!userPaused && video.paused) tryPlay();
+          } else if (!video.paused) {
+            video.pause();
+          }
+        });
+      }, { threshold: 0.05 }).observe(root);
+    }
+
+    sync();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Bannière vidéo",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Vidéo"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Vidéo",
+      "info": "Fichier MP4 téléversé dans Shopify. La vidéo démarre automatiquement, sans son, en boucle. Gardez-la légère (moins de 10 Mo, 1080p max.)."
+    },
+    {
+      "type": "image_picker",
+      "id": "poster",
+      "label": "Image de remplacement",
+      "info": "Affichée pendant le chargement, si l'autoplay est bloqué ou si le visiteur réduit les animations. Par défaut : l'aperçu de la vidéo."
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Image pour mobile (à la place de la vidéo)",
+      "info": "Si renseignée, les mobiles affichent cette image et ne téléchargent pas la vidéo. Laissez vide pour lire la vidéo aussi sur mobile."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pause_button",
+      "label": "Afficher le bouton pause/lecture",
+      "info": "Recommandé pour l'accessibilité.",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "pause_button_position",
+      "label": "Position du bouton pause",
+      "options": [
+        { "value": "bottom-right", "label": "Bas droite" },
+        { "value": "bottom-left", "label": "Bas gauche" },
+        { "value": "top-right", "label": "Haut droite" },
+        { "value": "top-left", "label": "Haut gauche" }
+      ],
+      "default": "bottom-right"
+    },
+    {
+      "type": "header",
+      "content": "Apparence"
+    },
+    {
+      "type": "select",
+      "id": "banner_height",
+      "label": "Hauteur de la bannière",
+      "options": [
+        { "value": "small", "label": "Petite" },
+        { "value": "medium", "label": "Moyenne" },
+        { "value": "large", "label": "Grande" }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "range",
+      "id": "image_overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "%",
+      "label": "Opacité de la superposition",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Contenu"
+    },
+    {
+      "type": "select",
+      "id": "desktop_content_position",
+      "label": "Position du contenu sur ordinateur",
+      "options": [
+        { "value": "top-left", "label": "Haut gauche" },
+        { "value": "top-center", "label": "Haut centre" },
+        { "value": "top-right", "label": "Haut droite" },
+        { "value": "middle-left", "label": "Milieu gauche" },
+        { "value": "middle-center", "label": "Milieu centre" },
+        { "value": "middle-right", "label": "Milieu droite" },
+        { "value": "bottom-left", "label": "Bas gauche" },
+        { "value": "bottom-center", "label": "Bas centre" },
+        { "value": "bottom-right", "label": "Bas droite" }
+      ],
+      "default": "middle-center"
+    },
+    {
+      "type": "select",
+      "id": "desktop_content_alignment",
+      "label": "Alignement du contenu sur ordinateur",
+      "options": [
+        { "value": "left", "label": "Gauche" },
+        { "value": "center", "label": "Centre" },
+        { "value": "right", "label": "Droite" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_text_box",
+      "label": "Afficher la boîte derrière le texte",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Jeu de couleurs",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Mobile"
+    },
+    {
+      "type": "select",
+      "id": "mobile_content_alignment",
+      "label": "Alignement du contenu sur mobile",
+      "options": [
+        { "value": "left", "label": "Gauche" },
+        { "value": "center", "label": "Centre" },
+        { "value": "right", "label": "Droite" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_text_below",
+      "label": "Afficher le texte sous la vidéo sur mobile",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Titre",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Titre",
+          "default": "Bannière vidéo"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "label": "Taille du titre",
+          "options": [
+            { "value": "h2", "label": "Petit" },
+            { "value": "h1", "label": "Moyen" },
+            { "value": "h0", "label": "Grand" },
+            { "value": "hxl", "label": "Très grand" },
+            { "value": "hxxl", "label": "Énorme" }
+          ],
+          "default": "h1"
+        },
+        {
+          "type": "checkbox",
+          "id": "heading_is_h1",
+          "label": "Utiliser un titre de niveau 1",
+          "info": "À activer sur une seule section par page, pour le référencement.",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Texte",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Texte",
+          "default": "Présentez votre marque avec une vidéo."
+        },
+        {
+          "type": "select",
+          "id": "text_style",
+          "label": "Style du texte",
+          "options": [
+            { "value": "body", "label": "Corps" },
+            { "value": "subtitle", "label": "Sous-titre" },
+            { "value": "caption-with-letter-spacing", "label": "Majuscules" }
+          ],
+          "default": "body"
+        }
+      ]
+    },
+    {
+      "type": "buttons",
+      "name": "Boutons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Premier bouton"
+        },
+        {
+          "type": "text",
+          "id": "button_label_1",
+          "label": "Libellé",
+          "default": "Découvrir",
+          "info": "Laissez vide pour masquer le bouton."
+        },
+        {
+          "type": "url",
+          "id": "button_link_1",
+          "label": "Lien"
+        },
+        {
+          "type": "checkbox",
+          "id": "button_style_secondary_1",
+          "label": "Style contour",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Second bouton"
+        },
+        {
+          "type": "text",
+          "id": "button_label_2",
+          "label": "Libellé",
+          "info": "Laissez vide pour masquer le bouton."
+        },
+        {
+          "type": "url",
+          "id": "button_link_2",
+          "label": "Lien"
+        },
+        {
+          "type": "checkbox",
+          "id": "button_style_secondary_2",
+          "label": "Style contour",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bannière vidéo",
+      "blocks": [
+        { "type": "heading" },
+        { "type": "text" },
+        { "type": "buttons" }
+      ]
+    }
+  ]
+}
+{% endschema %}
