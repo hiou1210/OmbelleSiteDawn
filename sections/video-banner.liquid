@@ -5,6 +5,22 @@
   #Banner-{{ section.id }}::after {
     opacity: {{ section.settings.image_overlay_opacity | divided_by: 100.0 }};
   }
+
+  {%- if section.settings.box_opacity < 100 -%}
+    {%- assign box_alpha = section.settings.box_opacity | divided_by: 100.0 -%}
+    @media screen and (min-width: 750px) {
+      #Banner-{{ section.id }} .banner__box {
+        background: rgba(var(--color-background), {{ box_alpha }});
+      }
+    }
+    {%- unless section.settings.show_text_below -%}
+      @media screen and (max-width: 749px) {
+        #Banner-{{ section.id }} .banner__box {
+          background: rgba(var(--color-background), {{ box_alpha }});
+        }
+      }
+    {%- endunless -%}
+  {%- endif -%}
 {%- endstyle -%}
 
 {%- liquid
@@ -21,6 +37,7 @@
   class="banner video-banner banner--content-align-{{ section.settings.desktop_content_alignment }} banner--content-align-mobile-{{ section.settings.mobile_content_alignment }} banner--{{ section.settings.banner_height }}{% if section.settings.show_text_below %} banner--mobile-bottom{% endif %}{% if section.settings.show_text_box == false %} banner--desktop-transparent{% endif %}{% if mobile_image != blank and video != blank %} video-banner--has-mobile-image{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
   data-video-banner
   {% if mobile_image != blank and video != blank %}data-mobile-image{% endif %}
+  {% if section.settings.respect_reduced_motion %}data-respect-reduced-motion{% endif %}
 >
   <div class="banner__media media video-banner__media{% if video == blank and poster == blank %} placeholder{% endif %}">
     {%- if video != blank -%}
@@ -157,7 +174,13 @@
     var toggle = root.querySelector('[data-video-banner-toggle]');
     var hasMobileImage = root.hasAttribute('data-mobile-image');
     var mobileQuery = window.matchMedia('(max-width: 749px)');
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var respectReducedMotion = root.hasAttribute('data-respect-reduced-motion');
+
+    // True when the visitor's system asks for less motion AND the section is set to honor it.
+    function motionBlocked() {
+      return respectReducedMotion && reduceQuery.matches;
+    }
 
     // True when phones show the image instead of the video.
     function imageOnly() {
@@ -165,7 +188,7 @@
     }
 
     function tryPlay() {
-      if (imageOnly() || reduceMotion.matches) return;
+      if (imageOnly() || motionBlocked()) return;
       video.muted = true;
       var p = video.play();
       if (p && p.catch) p.catch(function () {});
@@ -183,7 +206,7 @@
 
     // Respect "reduce motion" (show the poster) and the mobile image-only mode
     // (the video is never started, so it is never downloaded).
-    if (reduceMotion.matches) {
+    if (motionBlocked()) {
       video.removeAttribute('autoplay');
       video.pause();
     } else {
@@ -259,7 +282,14 @@
       "type": "image_picker",
       "id": "poster",
       "label": "Image de remplacement",
-      "info": "Affichée pendant le chargement, si l'autoplay est bloqué ou si le visiteur réduit les animations. Par défaut : l'aperçu de la vidéo."
+      "info": "Affichée pendant le chargement ou si la lecture automatique est bloquée. Par défaut : l'aperçu de la vidéo."
+    },
+    {
+      "type": "checkbox",
+      "id": "respect_reduced_motion",
+      "label": "Respecter la préférence « réduire les animations » du système",
+      "info": "Si activé, la vidéo ne démarre pas pour les visiteurs dont l'appareil demande moins d'animations (courant sous Windows). Le bouton lecture reste disponible.",
+      "default": false
     },
     {
       "type": "image_picker",
@@ -348,6 +378,17 @@
       "id": "show_text_box",
       "label": "Afficher la boîte derrière le texte",
       "default": false
+    },
+    {
+      "type": "range",
+      "id": "box_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Opacité de la boîte",
+      "info": "Nécessite « Afficher la boîte derrière le texte ». Sous 100 %, la couleur unie du jeu de couleurs remplace un éventuel dégradé.",
+      "default": 100
     },
     {
       "type": "color_scheme",
