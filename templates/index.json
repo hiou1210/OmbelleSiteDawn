@@ -49,7 +49,7 @@
         "video": "shopify://files/videos/ombelle-animation.mp4",
         "poster": "shopify://shop_images/ombelle-fleuriste-nouveau-bandeau_ed876d48-c056-44f9-ad12-e85a2461ba07.png",
         "mobile_image": "shopify://shop_images/ombelle-fleuriste-nouveau-bandeau.png",
-        "show_pause_button": false,
+        "show_pause_button": true,
         "pause_button_position": "bottom-right",
         "banner_height": "large",
         "image_overlay_opacity": 10,
