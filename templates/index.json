@@ -44,6 +44,7 @@
         "text_PdtWHX",
         "buttons_gywJtq"
       ],
+      "disabled": true,
       "name": "Bannière vidéo",
       "settings": {
         "video": "shopify://files/videos/ombelle-animation.mp4",
@@ -250,7 +251,7 @@
         "template--14802453463121__417c6329-9f07-424d-af16-36b50beeee3c-1672875523a936bcb3-1": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/ombelle-fleuriste-nouveau-bandeau.png",
+            "image": "shopify://shop_images/new-front.jpg",
             "mobile_image": "shopify://shop_images/ombelle-fleuriste-bandeau1-mobile.jpg",
             "image_overlay_opacity": 0,
             "heading": "Bouquets",
@@ -337,7 +338,6 @@
         "template--14802453463121__417c6329-9f07-424d-af16-36b50beeee3c-1672875523a936bcb3-0",
         "274b2d3b-dbf4-46e0-b7f9-e02ccfbb6ebe"
       ],
-      "disabled": true,
       "settings": {
         "slider_visual": "dots",
         "auto_rotate": true,
