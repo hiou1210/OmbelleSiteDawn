@@ -9,6 +9,58 @@
  */
 {
   "sections": {
+    "video_banner_PgaCPU": {
+      "type": "video-banner",
+      "blocks": {
+        "heading_fDmRGC": {
+          "type": "heading",
+          "settings": {
+            "heading": "Bouquets&nbsp;",
+            "heading_size": "h1",
+            "heading_is_h1": true
+          }
+        },
+        "text_PdtWHX": {
+          "type": "text",
+          "settings": {
+            "text": "Pour toutes les occasions",
+            "text_style": "body"
+          }
+        },
+        "buttons_gywJtq": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Découvrir",
+            "button_link_1": "shopify://collections/bouquets-et-creations",
+            "button_style_secondary_1": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_fDmRGC",
+        "text_PdtWHX",
+        "buttons_gywJtq"
+      ],
+      "name": "Bannière vidéo",
+      "settings": {
+        "video": "shopify://files/videos/ombelle-animation.mp4",
+        "poster": "shopify://shop_images/ombelle-fleuriste-nouveau-bandeau_ed876d48-c056-44f9-ad12-e85a2461ba07.png",
+        "mobile_image": "shopify://shop_images/ombelle-fleuriste-nouveau-bandeau.png",
+        "show_pause_button": false,
+        "pause_button_position": "bottom-right",
+        "banner_height": "large",
+        "image_overlay_opacity": 10,
+        "desktop_content_position": "middle-left",
+        "desktop_content_alignment": "center",
+        "show_text_box": true,
+        "color_scheme": "scheme-1",
+        "mobile_content_alignment": "center",
+        "show_text_below": true
+      }
+    },
     "417c6329-9f07-424d-af16-36b50beeee3c": {
       "type": "adaptive-slideshow",
       "blocks": {
@@ -283,6 +335,7 @@
         "template--14802453463121__417c6329-9f07-424d-af16-36b50beeee3c-1672875523a936bcb3-0",
         "274b2d3b-dbf4-46e0-b7f9-e02ccfbb6ebe"
       ],
+      "disabled": true,
       "settings": {
         "slider_visual": "dots",
         "auto_rotate": true,
@@ -649,6 +702,7 @@
     }
   },
   "order": [
+    "video_banner_PgaCPU",
     "417c6329-9f07-424d-af16-36b50beeee3c",
     "7ce4fe07-3b89-42a7-bdce-9ced547c733f",
     "image-text-1-1",
