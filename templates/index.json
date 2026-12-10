@@ -48,14 +48,16 @@
       "settings": {
         "video": "shopify://files/videos/ombelle-animation.mp4",
         "poster": "shopify://shop_images/ombelle-fleuriste-nouveau-bandeau_ed876d48-c056-44f9-ad12-e85a2461ba07.png",
+        "respect_reduced_motion": false,
         "mobile_image": "shopify://shop_images/ombelle-fleuriste-nouveau-bandeau.png",
-        "show_pause_button": true,
+        "show_pause_button": false,
         "pause_button_position": "bottom-right",
         "banner_height": "large",
         "image_overlay_opacity": 10,
         "desktop_content_position": "middle-left",
         "desktop_content_alignment": "center",
-        "show_text_box": false,
+        "show_text_box": true,
+        "box_opacity": 45,
         "color_scheme": "scheme-1",
         "mobile_content_alignment": "center",
         "show_text_below": true
