@@ -195,7 +195,8 @@
 .wedding-package__layout {
   display: grid;
   gap: 2.4rem;
-  align-items: center;
+  /* Haut de la boîte aligné avec le haut de l'image, avec ou sans titre */
+  align-items: start;
 }
 
 .wedding-package__title {
@@ -213,6 +214,12 @@
   padding: 2.4rem;
   border-radius: 1.2rem;
   color: rgb(var(--color-foreground));
+  text-align: center;
+}
+
+.wedding-package {
+  /* Couleur du survol du bouton : le fond de la section (bleu) */
+  --package-button-hover: var(--color-background);
 }
 
 .wedding-package__box-title {
@@ -237,7 +244,11 @@
 .wedding-package__list li::before {
   content: attr(data-icon);
   flex-shrink: 0;
-  color: rgb(var(--color-link));
+  color: rgb(var(--color-button));
+}
+
+.wedding-package__list li {
+  text-align: left;
 }
 
 .wedding-package__price {
@@ -251,8 +262,31 @@
   font-size: 1.4rem;
 }
 
-.wedding-package__button {
-  margin-top: 1.6rem;
+.wedding-package__box .wedding-package__note {
+  text-align: center;
+}
+
+/* Bouton centré : plein vert + texte blanc, puis plein bleu + texte blanc au survol */
+.wedding-package .wedding-package__box .wedding-package__button.button {
+  display: flex;
+  width: fit-content;
+  margin: 2.4rem auto 0;
+  --color-button-text: 255, 255, 255;
+  --alpha-button-background: 1;
+}
+
+.wedding-package .wedding-package__box .wedding-package__button.button:after {
+  --border-opacity: 0;
+}
+
+body .wedding-package .wedding-package__box .wedding-package__button.button.button--primary:not([disabled]):hover {
+  --color-button: var(--package-button-hover);
+  --color-button-text: 255, 255, 255;
+  --alpha-button-background: 1;
+}
+
+body .wedding-package .wedding-package__box .wedding-package__button.button.button--primary:not([disabled]):hover:after {
+  --border-opacity: 0;
 }
 
 .wedding-package__media {
