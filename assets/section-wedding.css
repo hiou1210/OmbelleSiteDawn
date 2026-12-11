@@ -297,7 +297,13 @@
   color: rgb(var(--color-foreground));
 }
 
+.wedding-hub {
+  /* Couleur du survol du bouton : le fond de la section (bleu) */
+  --hub-button-hover: var(--color-background);
+}
+
 .wedding-hub__media {
+  overflow: hidden;
   line-height: 0;
 }
 
@@ -308,6 +314,27 @@
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  object-position: center top;
+  transform-origin: center top;
+  transition: transform 0.5s ease;
+}
+
+/* Mini zoom de la photo au survol de la carte */
+.wedding-hub__card:hover .wedding-hub__image,
+.wedding-hub__card:hover .wedding-hub__media .placeholder-svg {
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wedding-hub__image,
+  .wedding-hub__media .placeholder-svg {
+    transition: none;
+  }
+
+  .wedding-hub__card:hover .wedding-hub__image,
+  .wedding-hub__card:hover .wedding-hub__media .placeholder-svg {
+    transform: none;
+  }
 }
 
 .wedding-hub__content {
@@ -324,8 +351,30 @@
   font-size: 2.8rem;
 }
 
-.wedding-hub__content .button {
-  align-self: flex-start;
+.wedding-hub__content {
+  text-align: center;
+}
+
+/* Bouton centré : plein vert + texte blanc, puis plein bleu + texte blanc au survol
+   (remplace les réglages globaux de boutons transparents / inversés) */
+.wedding-hub .wedding-hub__card .wedding-hub__button.button {
+  align-self: center;
+  --color-button-text: 255, 255, 255;
+  --alpha-button-background: 1;
+}
+
+.wedding-hub .wedding-hub__card .wedding-hub__button.button:after {
+  --border-opacity: 0;
+}
+
+body .wedding-hub .wedding-hub__card .wedding-hub__button.button.button--primary:not([disabled]):hover {
+  --color-button: var(--hub-button-hover);
+  --color-button-text: 255, 255, 255;
+  --alpha-button-background: 1;
+}
+
+body .wedding-hub .wedding-hub__card .wedding-hub__button.button.button--primary:not([disabled]):hover:after {
+  --border-opacity: 0;
 }
 
 @media screen and (min-width: 750px) {
