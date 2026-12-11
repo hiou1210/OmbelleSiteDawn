@@ -86,8 +86,8 @@
       ],
       "settings": {
         "text_position": "left",
-        "title": "Forfait 2",
-        "subtitle": "Poétique pastel",
+        "title": "",
+        "subtitle": "",
         "includes_title": "Ce forfait comprend:",
         "description": "<p>De délicates petites fleurs en abondance. Un doux mélange de couleurs pastel pour exprimer la vivacité d’un amour empli de tendresse.</p>",
         "list_icon": "✿",
@@ -152,7 +152,7 @@
         "image_J33E3b"
       ],
       "settings": {
-        "heading": "Galerie",
+        "heading": "",
         "heading_tag": "h2",
         "heading_size": "h1",
         "gallery_type": "masonry",
