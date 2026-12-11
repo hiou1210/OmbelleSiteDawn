@@ -30,7 +30,10 @@
   display: none;
 }
 
-.wedding-banner__overlay {
+/* Le thème cache les div vides (base.css : div:empty { display: none }) :
+   le sélecteur doit être plus spécifique pour que le voile reste affiché. */
+.wedding-banner__media > .wedding-banner__overlay {
+  display: block;
   position: absolute;
   inset: 0;
   background: #000;
