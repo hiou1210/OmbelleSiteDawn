@@ -96,7 +96,7 @@
         "button_label": "VOIR PLUS DE PHOTOS",
         "button_link": "shopify://pages/mariage-poetique-gallerie-2",
         "image": "shopify://shop_images/Mariage-poetique-pastel-couple-face2.jpg",
-        "image_radius": 30,
+        "image_radius": 18,
         "color_scheme": "scheme-1",
         "box_color_scheme": "scheme-2",
         "padding_top": 24,
