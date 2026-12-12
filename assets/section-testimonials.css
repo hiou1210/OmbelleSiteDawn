@@ -7,15 +7,21 @@
 
 .testimonials__media {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 0;
 }
 
 .testimonials__image {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  z-index: 0;
   width: 100%;
   height: 100%;
+  max-width: none;
   object-fit: cover;
 }
 
@@ -25,14 +31,19 @@
 
 .testimonials__overlay {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
   background: #000;
+  opacity: var(--testimonials-overlay, 0.55);
   pointer-events: none;
 }
 
 .testimonials__content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 .testimonials__heading {
