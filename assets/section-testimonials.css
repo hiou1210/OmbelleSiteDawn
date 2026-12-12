@@ -29,7 +29,10 @@
   display: none;
 }
 
-.testimonials__overlay {
+/* Le thème cache les div vides (base.css : div:empty { display: none }).
+   Le sélecteur doit être plus spécifique pour que le voile reste affiché. */
+.testimonials > .testimonials__overlay {
+  display: block;
   position: absolute;
   top: 0;
   right: 0;
