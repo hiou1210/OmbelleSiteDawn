@@ -607,82 +607,52 @@
         "padding_bottom": 28
       }
     },
-    "f4e2ed0b-7eed-47fc-9559-9bc08ddb8408": {
-      "type": "slideshow",
+    "testimonials": {
+      "type": "testimonials",
       "blocks": {
-        "template--14802453463121__f4e2ed0b-7eed-47fc-9559-9bc08ddb8408-1672804869ea6c0971-0": {
-          "type": "slide",
+        "testimonial-franz": {
+          "type": "testimonial",
           "settings": {
-            "image": "shopify://shop_images/ombelle-fleuriste-testemonial2-slim_87e33347-dbf5-45e1-ad2a-1cd5bfcf0a07.jpg",
-            "mobile_image": "shopify://shop_images/ombelle-fleuriste-testemonial2-mobile_5050fcde-b9c2-465a-909f-eb009b8968c8.jpg",
-            "image_overlay_opacity": 40,
-            "heading": "\"Je recommande fortement ce fleuriste. Une belle équipe agréable. J’y vais régulièrement pour de petits bouquets ou des compositions qui embellissent la maison et qui rendent heureuse ma compagne.\"",
-            "heading_size": "h2",
-            "subheading": "Franz Vanoosthuyse",
-            "button_label": "",
-            "link": "",
-            "button_style_secondary": false,
-            "show_text_box": true,
-            "box_align": "middle-center",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "scheme-4"
+            "rating": 5,
+            "quote": "\"Je recommande fortement ce fleuriste. Une belle équipe agréable. J’y vais régulièrement pour de petits bouquets ou des compositions qui embellissent la maison et qui rendent heureuse ma compagne.\"",
+            "author": "Franz Vanoosthuyse",
+            "author_detail": ""
           }
         },
-        "template--14802453463121__f4e2ed0b-7eed-47fc-9559-9bc08ddb8408-1672804869ea6c0971-1": {
-          "type": "slide",
+        "testimonial-olivier": {
+          "type": "testimonial",
           "settings": {
-            "image": "shopify://shop_images/ombelle-fleuriste-testemonial.slim.jpg",
-            "mobile_image": "shopify://shop_images/ombelle-fleuriste-testemonial-mobile.jpg",
-            "image_overlay_opacity": 40,
-            "heading": "\"Commandé via leur boutique en ligne et demandé de faire livrer les fleurs deux jours plus tard dans l'après-midi. Ils ont confirmé le délai de livraison avant de passer. La commande a été simple, la livraison a été efficace et surtout les fleurs ont fière allure.\"",
-            "heading_size": "h2",
-            "subheading": "Olivier Kaija",
-            "button_label": "",
-            "link": "",
-            "button_style_secondary": false,
-            "show_text_box": true,
-            "box_align": "middle-center",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "scheme-4"
+            "rating": 5,
+            "quote": "\"Commandé via leur boutique en ligne et demandé de faire livrer les fleurs deux jours plus tard dans l'après-midi. Ils ont confirmé le délai de livraison avant de passer. La commande a été simple, la livraison a été efficace et surtout les fleurs ont fière allure.\"",
+            "author": "Olivier Kaija",
+            "author_detail": ""
           }
         },
-        "template--14802453463121__f4e2ed0b-7eed-47fc-9559-9bc08ddb8408-1672804869ea6c0971-2": {
-          "type": "slide",
+        "testimonial-marie-eve": {
+          "type": "testimonial",
           "settings": {
-            "image": "shopify://shop_images/ombelle-fleuriste-testemonial3-slim.jpg",
-            "mobile_image": "shopify://shop_images/ombelle-fleuriste-testemonial3-mobile.jpg",
-            "image_overlay_opacity": 40,
-            "heading": "\"Super service très humain! Bouquet magnifique, impeccable emballage pour la livraison, produits cadeaux succulents. Recommandes très fortement, je commanderais à nouveau sans hésitation :)\"",
-            "heading_size": "h2",
-            "subheading": "Marie Eve Bourassa",
-            "button_label": "",
-            "link": "",
-            "button_style_secondary": false,
-            "show_text_box": true,
-            "box_align": "middle-center",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "scheme-4"
+            "rating": 5,
+            "quote": "\"Super service très humain! Bouquet magnifique, impeccable emballage pour la livraison, produits cadeaux succulents. Recommandes très fortement, je commanderais à nouveau sans hésitation :)\"",
+            "author": "Marie Eve Bourassa",
+            "author_detail": ""
           }
         }
       },
       "block_order": [
-        "template--14802453463121__f4e2ed0b-7eed-47fc-9559-9bc08ddb8408-1672804869ea6c0971-0",
-        "template--14802453463121__f4e2ed0b-7eed-47fc-9559-9bc08ddb8408-1672804869ea6c0971-1",
-        "template--14802453463121__f4e2ed0b-7eed-47fc-9559-9bc08ddb8408-1672804869ea6c0971-2"
+        "testimonial-franz",
+        "testimonial-olivier",
+        "testimonial-marie-eve"
       ],
       "settings": {
-        "layout": "full_bleed",
-        "slide_height": "medium",
-        "slider_visual": "dots",
-        "auto_rotate": true,
-        "change_slides_speed": 7,
-        "image_behavior": "none",
+        "image": "shopify://shop_images/ombelle-fleuriste-testemonial2-slim_87e33347-dbf5-45e1-ad2a-1cd5bfcf0a07.jpg",
+        "mobile_image": "shopify://shop_images/ombelle-fleuriste-testemonial2-mobile_5050fcde-b9c2-465a-909f-eb009b8968c8.jpg",
+        "image_overlay_opacity": 55,
+        "heading": "Ce que disent nos clients",
         "heading_tag": "h2",
-        "show_text_below": true,
-        "accessibility_info": "Témoignages de nos clients"
+        "heading_size": "h1",
+        "columns_desktop": "3",
+        "padding_top": 56,
+        "padding_bottom": 64
       }
     },
     "video_ihrfn8": {
@@ -712,7 +682,7 @@
     "image-text-1-2",
     "image_with_text_overlay_67B6gQ",
     "c2dc6f10-4b06-4207-a2f2-0579ee1daf2a",
-    "f4e2ed0b-7eed-47fc-9559-9bc08ddb8408",
+    "testimonials",
     "video_ihrfn8"
   ]
 }

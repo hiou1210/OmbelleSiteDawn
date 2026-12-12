@@ -1,0 +1,260 @@
+{{ 'section-testimonials.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  #Testimonials-{{ section.id }} .testimonials__overlay {
+    opacity: {{ section.settings.image_overlay_opacity | divided_by: 100.0 }};
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign columns = section.settings.columns_desktop | default: 3
+  assign heading_tag = section.settings.heading_tag | default: 'h2'
+-%}
+
+<div
+  id="Testimonials-{{ section.id }}"
+  class="testimonials{% if section.settings.mobile_image != blank %} testimonials--has-mobile-image{% endif %}"
+  {% if section.settings.heading != blank %}
+    aria-labelledby="TestimonialsHeading-{{ section.id }}"
+  {% else %}
+    aria-label="Témoignages"
+  {% endif %}
+>
+  <div class="testimonials__media" aria-hidden="true">
+    {%- if section.settings.image != blank -%}
+      {{
+        section.settings.image
+        | image_url: width: 2400
+        | image_tag:
+          class: 'testimonials__image testimonials__image--desktop',
+          loading: 'lazy',
+          sizes: '100vw',
+          widths: '375, 750, 1100, 1500, 2000, 2400',
+          alt: ''
+      }}
+    {%- endif -%}
+    {%- if section.settings.mobile_image != blank -%}
+      {{
+        section.settings.mobile_image
+        | image_url: width: 1200
+        | image_tag:
+          class: 'testimonials__image testimonials__image--mobile',
+          loading: 'lazy',
+          sizes: '100vw',
+          widths: '375, 550, 750, 1100',
+          alt: ''
+      }}
+    {%- endif -%}
+    <div class="testimonials__overlay"></div>
+  </div>
+
+  <div class="page-width section-{{ section.id }}-padding testimonials__content">
+    {%- if section.settings.heading != blank -%}
+      <{{ heading_tag }} id="TestimonialsHeading-{{ section.id }}" class="testimonials__heading {{ section.settings.heading_size }}">
+        {{ section.settings.heading | escape }}
+      </{{ heading_tag }}>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="testimonials__list testimonials__list--{{ columns }}">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign rating = block.settings.rating | default: 5
+            if rating > 5
+              assign rating = 5
+            endif
+            if rating < 1
+              assign rating = 1
+            endif
+          -%}
+          {%- if block.settings.quote != blank or block.settings.author != blank -%}
+            <li {{ block.shopify_attributes }}>
+              <figure class="testimonials__item">
+                <p class="testimonials__rating">
+                  <span class="visually-hidden">
+                    {{- 'accessibility.star_reviews_info' | t: rating_value: rating, rating_max: 5 -}}
+                  </span>
+                  <span class="testimonials__stars" aria-hidden="true">
+                    {%- for i in (1..5) -%}
+                      <span class="testimonials__star{% if i <= rating %} testimonials__star--filled{% endif %}">★</span>
+                    {%- endfor -%}
+                  </span>
+                </p>
+                {%- if block.settings.quote != blank -%}
+                  <blockquote class="testimonials__quote">
+                    {{ block.settings.quote | escape | newline_to_br }}
+                  </blockquote>
+                {%- endif -%}
+                {%- if block.settings.author != blank or block.settings.author_detail != blank -%}
+                  <figcaption class="testimonials__author">
+                    {%- if block.settings.author != blank -%}
+                      <cite>{{ block.settings.author | escape }}</cite>
+                    {%- endif -%}
+                    {%- if block.settings.author_detail != blank -%}
+                      <span class="testimonials__detail">{{ block.settings.author_detail | escape }}</span>
+                    {%- endif -%}
+                  </figcaption>
+                {%- endif -%}
+              </figure>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Témoignages",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image de fond"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Image de fond mobile",
+      "info": "Optionnelle. Remplace l'image de fond sur les petits écrans."
+    },
+    {
+      "type": "range",
+      "id": "image_overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Opacité du voile",
+      "default": 55
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titre",
+      "default": "Ce que disent nos clients"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Niveau du titre (référencement)",
+      "info": "Ne change pas la taille du titre, réglée plus bas.",
+      "options": [
+        { "value": "p", "label": "Texte simple (sans niveau)" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "h4", "label": "H4" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Taille du titre",
+      "options": [
+        { "value": "h2", "label": "Moyen" },
+        { "value": "h1", "label": "Grand" },
+        { "value": "h0", "label": "Très grand" }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Colonnes sur ordinateur",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "header",
+      "content": "Espacement"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Marge intérieure haute",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Marge intérieure basse",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Témoignage",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Étoiles",
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Citation",
+          "default": "Une belle équipe, un service humain et des bouquets qui font plaisir."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Nom",
+          "default": "Client Ombelle"
+        },
+        {
+          "type": "text",
+          "id": "author_detail",
+          "label": "Précision",
+          "info": "Optionnel. Ville, occasion ou date."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Témoignages",
+      "blocks": [
+        { "type": "testimonial" },
+        { "type": "testimonial" },
+        { "type": "testimonial" }
+      ]
+    }
+  ]
+}
+{% endschema %}
