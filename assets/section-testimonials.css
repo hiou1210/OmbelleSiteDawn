@@ -130,6 +130,13 @@
     gap: 3.2rem 2.8rem;
   }
 
+  .testimonials__list--2 > :only-child,
+  .testimonials__list--3 > :only-child {
+    grid-column: 1 / -1;
+    max-width: 46rem;
+    margin-inline: auto;
+  }
+
   .testimonials__quote {
     font-size: 1.6rem;
   }

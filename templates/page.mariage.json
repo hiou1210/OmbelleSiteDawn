@@ -408,53 +408,41 @@
       "disabled": true
     },
     "3f580678-90ac-406f-bcd6-a4f907a5ebfe": {
-      "type": "slideshow",
+      "type": "testimonials",
       "blocks": {
-        "template--14808045617233__3f580678-90ac-406f-bcd6-a4f907a5ebfe-1673411077c738e32e-0": {
-          "type": "slide",
+        "testimonial-1": {
+          "type": "testimonial",
           "settings": {
-            "image": "shopify://shop_images/mariage-testemonial_68d9555d-8e45-4a49-b660-367a63bb2750.jpg",
-            "mobile_image": "shopify://shop_images/mariage-testemonial-mobile.jpg",
-            "image_overlay_opacity": 40,
-            "heading": "Service absolument exemplaire! Nadia a été patiente avec moi et m'a accompagnée du début à la fin pour déterminer mes besoins et créer le bouquet de mes rêves pour mon mariage. Je recommande chaudement Ombelle Fleuriste à toutes les futures mariées, mon bouquet était absolument magnifique!",
-            "heading_size": "h2",
-            "subheading": "Rosalie Guilmain-Bilodeau",
-            "show_text_box": true,
-            "box_align": "middle-center",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "scheme-4"
+            "rating": 5,
+            "quote": "Service absolument exemplaire! Nadia a été patiente avec moi et m'a accompagnée du début à la fin pour déterminer mes besoins et créer le bouquet de mes rêves pour mon mariage. Je recommande chaudement Ombelle Fleuriste à toutes les futures mariées, mon bouquet était absolument magnifique!",
+            "author": "Rosalie Guilmain-Bilodeau",
+            "author_detail": ""
           }
         },
-        "a54679b3-5846-498a-8de3-2bc0ba768d50": {
-          "type": "slide",
+        "testimonial-2": {
+          "type": "testimonial",
           "settings": {
-            "image": "shopify://shop_images/mariage-testemonial_68d9555d-8e45-4a49-b660-367a63bb2750.jpg",
-            "mobile_image": "shopify://shop_images/mariage-testemonial-mobile.jpg",
-            "image_overlay_opacity": 40,
-            "heading": "Nous avons eu un excellent service pour la planification de nos fleurs pour notre mariage cet été. Le résultat a été magnifique mon bouquet et ainsi que celle de mes demoiselles d'honneur ont été plus qu'à la hauteur de nos attentes. Merci beaucoup 😊",
-            "heading_size": "h2",
-            "subheading": "Evelyne Bridger",
-            "show_text_box": true,
-            "box_align": "middle-center",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "scheme-4"
+            "rating": 5,
+            "quote": "Nous avons eu un excellent service pour la planification de nos fleurs pour notre mariage cet été. Le résultat a été magnifique mon bouquet et ainsi que celle de mes demoiselles d'honneur ont été plus qu'à la hauteur de nos attentes. Merci beaucoup 😊",
+            "author": "Evelyne Bridger",
+            "author_detail": ""
           }
         }
       },
       "block_order": [
-        "template--14808045617233__3f580678-90ac-406f-bcd6-a4f907a5ebfe-1673411077c738e32e-0",
-        "a54679b3-5846-498a-8de3-2bc0ba768d50"
+        "testimonial-1",
+        "testimonial-2"
       ],
       "settings": {
-        "layout": "full_bleed",
-        "slide_height": "medium",
-        "slider_visual": "dots",
-        "auto_rotate": true,
-        "change_slides_speed": 7,
-        "show_text_below": true,
-        "accessibility_info": "Témoignages de nos clients"
+        "image": "shopify://shop_images/mariage-testemonial_68d9555d-8e45-4a49-b660-367a63bb2750.jpg",
+        "mobile_image": "shopify://shop_images/mariage-testemonial-mobile.jpg",
+        "image_overlay_opacity": 55,
+        "heading": "Ce que disent nos clients",
+        "heading_tag": "h2",
+        "heading_size": "h1",
+        "columns_desktop": "2",
+        "padding_top": 56,
+        "padding_bottom": 64
       }
     }
   },

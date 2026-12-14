@@ -92,7 +92,7 @@
                 </p>
                 {%- if block.settings.quote != blank -%}
                   <blockquote class="testimonials__quote">
-                    {{ block.settings.quote | escape | newline_to_br }}
+                    {{ block.settings.quote | strip_html | escape | newline_to_br }}
                   </blockquote>
                 {%- endif -%}
                 {%- if block.settings.author != blank or block.settings.author_detail != blank -%}

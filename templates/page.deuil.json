@@ -341,70 +341,51 @@
       }
     },
     "59f68ffd-fa84-4f10-8b8c-da29597df2e7": {
-      "type": "slideshow",
+      "type": "testimonials",
       "blocks": {
-        "template--14808045650001__59f68ffd-fa84-4f10-8b8c-da29597df2e7-1673834391a468500c-0": {
-          "type": "slide",
+        "testimonial-1": {
+          "type": "testimonial",
           "settings": {
-            "image": "shopify://shop_images/Testemonial-deuil_69149618-7d08-4b9e-87ab-80b6150a85f3.jpg",
-            "mobile_image": "shopify://shop_images/Testemonial-deuil-mobile.jpg",
-            "image_overlay_opacity": 40,
-            "heading": "\"Je voulais prendre quelques minutes ce matin pour vous remercier pour la qualité de la corbeille funéraire que j’ai achetée chez vous samedi. Elle était magnifique. Cet arrangement floral était très important pour moi et je suis vraiment ravie d’avoir commandé chez vous.\"",
-            "heading_size": "h2",
-            "subheading": "Judith N.",
-            "show_text_box": true,
-            "box_align": "middle-center",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "scheme-4"
+            "rating": 5,
+            "quote": "\"Je voulais prendre quelques minutes ce matin pour vous remercier pour la qualité de la corbeille funéraire que j’ai achetée chez vous samedi. Elle était magnifique. Cet arrangement floral était très important pour moi et je suis vraiment ravie d’avoir commandé chez vous.\"",
+            "author": "Judith N.",
+            "author_detail": ""
           }
         },
-        "a5e94766-67d5-440b-8b4f-9e0f06b9ff92": {
-          "type": "slide",
+        "testimonial-2": {
+          "type": "testimonial",
           "settings": {
-            "image": "shopify://shop_images/Testemonial-deuil_69149618-7d08-4b9e-87ab-80b6150a85f3.jpg",
-            "mobile_image": "shopify://shop_images/Testemonial-deuil-mobile.jpg",
-            "image_overlay_opacity": 40,
-            "heading": "\"Wow et wow. Nous avons commandé un funéraire, il était encore plus beau que sur la photo, les fleurs superbes et le montage réalisé par une artiste. Très satisfaits, nous reviendrons assurément et vous ferons de la publicité. Merci mille fois.\"",
-            "heading_size": "h2",
-            "subheading": "Manon Tremblay",
-            "show_text_box": true,
-            "box_align": "middle-center",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "scheme-4"
+            "rating": 5,
+            "quote": "\"Wow et wow. Nous avons commandé un funéraire, il était encore plus beau que sur la photo, les fleurs superbes et le montage réalisé par une artiste. Très satisfaits, nous reviendrons assurément et vous ferons de la publicité. Merci mille fois.\"",
+            "author": "Manon Tremblay",
+            "author_detail": ""
           }
         },
-        "9eb4a49d-ed80-40e5-9d65-4fc03a7ecde4": {
-          "type": "slide",
+        "testimonial-3": {
+          "type": "testimonial",
           "settings": {
-            "image": "shopify://shop_images/Testemonial-deuil_69149618-7d08-4b9e-87ab-80b6150a85f3.jpg",
-            "mobile_image": "shopify://shop_images/Testemonial-deuil-mobile.jpg",
-            "image_overlay_opacity": 40,
-            "heading": "\"Superbe arrangement de corbeille funéraire !\"",
-            "heading_size": "h2",
-            "subheading": "Danielle Béland",
-            "show_text_box": true,
-            "box_align": "middle-center",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "scheme-4"
+            "rating": 5,
+            "quote": "\"Superbe arrangement de corbeille funéraire !\"",
+            "author": "Danielle Béland",
+            "author_detail": ""
           }
         }
       },
       "block_order": [
-        "template--14808045650001__59f68ffd-fa84-4f10-8b8c-da29597df2e7-1673834391a468500c-0",
-        "a5e94766-67d5-440b-8b4f-9e0f06b9ff92",
-        "9eb4a49d-ed80-40e5-9d65-4fc03a7ecde4"
+        "testimonial-1",
+        "testimonial-2",
+        "testimonial-3"
       ],
       "settings": {
-        "layout": "full_bleed",
-        "slide_height": "medium",
-        "slider_visual": "dots",
-        "auto_rotate": true,
-        "change_slides_speed": 9,
-        "show_text_below": true,
-        "accessibility_info": "Témoignages de nos clients"
+        "image": "shopify://shop_images/Testemonial-deuil_69149618-7d08-4b9e-87ab-80b6150a85f3.jpg",
+        "mobile_image": "shopify://shop_images/Testemonial-deuil-mobile.jpg",
+        "image_overlay_opacity": 55,
+        "heading": "Ce que disent nos clients",
+        "heading_tag": "h2",
+        "heading_size": "h1",
+        "columns_desktop": "3",
+        "padding_top": 56,
+        "padding_bottom": 64
       }
     }
   },

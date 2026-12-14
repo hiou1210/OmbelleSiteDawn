@@ -182,36 +182,31 @@
       }
     },
     "d2f6b219-9ea0-4f66-ba8d-de04d2c3d4a0": {
-      "type": "slideshow",
+      "type": "testimonials",
       "blocks": {
-        "template--14808045682769__d2f6b219-9ea0-4f66-ba8d-de04d2c3d4a0-1673959079bc5417b1-0": {
-          "type": "slide",
+        "testimonial-1": {
+          "type": "testimonial",
           "settings": {
-            "image": "shopify://shop_images/Baby-shower-testemonial.jpg",
-            "mobile_image": "shopify://shop_images/Baby-shower-testemonial-mobile.jpg",
-            "image_overlay_opacity": 40,
-            "heading": "\"Merci beaucoup!  Simon est très heureux et sa petite sœur n'arrête pas de vouloir faire des câlins au bonhomme! C'est une belle fête pour lui.   Bonne continuité !\"",
-            "heading_size": "h2",
-            "subheading": "Line Lacourse",
-            "show_text_box": true,
-            "box_align": "middle-center",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "scheme-4"
+            "rating": 5,
+            "quote": "\"Merci beaucoup!  Simon est très heureux et sa petite sœur n'arrête pas de vouloir faire des câlins au bonhomme! C'est une belle fête pour lui.   Bonne continuité !\"",
+            "author": "Line Lacourse",
+            "author_detail": ""
           }
         }
       },
       "block_order": [
-        "template--14808045682769__d2f6b219-9ea0-4f66-ba8d-de04d2c3d4a0-1673959079bc5417b1-0"
+        "testimonial-1"
       ],
       "settings": {
-        "layout": "full_bleed",
-        "slide_height": "medium",
-        "slider_visual": "dots",
-        "auto_rotate": true,
-        "change_slides_speed": 7,
-        "show_text_below": true,
-        "accessibility_info": "Témoignages de nos clients"
+        "image": "shopify://shop_images/Baby-shower-testemonial.jpg",
+        "mobile_image": "shopify://shop_images/Baby-shower-testemonial-mobile.jpg",
+        "image_overlay_opacity": 55,
+        "heading": "Ce que disent nos clients",
+        "heading_tag": "h2",
+        "heading_size": "h1",
+        "columns_desktop": "2",
+        "padding_top": 56,
+        "padding_bottom": 64
       }
     }
   },

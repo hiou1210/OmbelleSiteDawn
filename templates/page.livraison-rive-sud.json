@@ -250,70 +250,51 @@
       }
     },
     "testimonial_WtQGb8": {
-      "type": "slideshow",
+      "type": "testimonials",
       "blocks": {
-        "image_k7MhFC": {
-          "type": "slide",
+        "testimonial-1": {
+          "type": "testimonial",
           "settings": {
-            "image": "shopify://shop_images/livraison-fleurs-rive-sud-testemonial.jpg",
-            "mobile_image": "shopify://shop_images/livraison-fleurs-rive-sud-testemonial-mobile.jpg",
-            "image_overlay_opacity": 40,
-            "heading": "\"Je recommande fortement ce fleuriste. Une belle équipe agréable. J’y vais régulièrement pour de petits bouquets ou des compositions qui embellissent la maison et qui rendent heureuse ma compagne.\"",
-            "heading_size": "h2",
-            "subheading": "Franz Vanoosthuyse",
-            "show_text_box": true,
-            "box_align": "middle-center",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "scheme-4"
+            "rating": 5,
+            "quote": "\"Je recommande fortement ce fleuriste. Une belle équipe agréable. J’y vais régulièrement pour de petits bouquets ou des compositions qui embellissent la maison et qui rendent heureuse ma compagne.\"",
+            "author": "Franz Vanoosthuyse",
+            "author_detail": ""
           }
         },
-        "image_MTwNRL": {
-          "type": "slide",
+        "testimonial-2": {
+          "type": "testimonial",
           "settings": {
-            "image": "shopify://shop_images/fleuriste-rive-sud-testemonial2.jpg",
-            "mobile_image": "shopify://shop_images/fleuriste-rive-sud-testemonial2-mobile.jpg",
-            "image_overlay_opacity": 40,
-            "heading": "\"Belle boutique. Moderne épuré, pleine de belle idées cadeaux, fleurs fraîches. Et des fleuristes accueillantes et à l’écoute de nos besoins.\"",
-            "heading_size": "h2",
-            "subheading": "Marthe Arcand",
-            "show_text_box": true,
-            "box_align": "middle-center",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "scheme-4"
+            "rating": 5,
+            "quote": "\"Belle boutique. Moderne épuré, pleine de belle idées cadeaux, fleurs fraîches. Et des fleuristes accueillantes et à l’écoute de nos besoins.\"",
+            "author": "Marthe Arcand",
+            "author_detail": ""
           }
         },
-        "image_gKepFa": {
-          "type": "slide",
+        "testimonial-3": {
+          "type": "testimonial",
           "settings": {
-            "image": "shopify://shop_images/fleuriste-rive-sud-testemonial3.jpg",
-            "mobile_image": "shopify://shop_images/fleuriste-rive-sud-testemonial3-mobile.jpg",
-            "image_overlay_opacity": 40,
-            "heading": "\"Super service très humain! Bouquet magnifique, impeccable emballage pour la livraison, produits cadeaux succulents. Recommandes très fortement, je commanderais à nouveau sans hésitation :)\"",
-            "heading_size": "h2",
-            "subheading": "Marie Eve Bourassa",
-            "show_text_box": true,
-            "box_align": "middle-center",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "scheme-4"
+            "rating": 5,
+            "quote": "\"Super service très humain! Bouquet magnifique, impeccable emballage pour la livraison, produits cadeaux succulents. Recommandes très fortement, je commanderais à nouveau sans hésitation :)\"",
+            "author": "Marie Eve Bourassa",
+            "author_detail": ""
           }
         }
       },
       "block_order": [
-        "image_k7MhFC",
-        "image_MTwNRL",
-        "image_gKepFa"
+        "testimonial-1",
+        "testimonial-2",
+        "testimonial-3"
       ],
       "settings": {
-        "layout": "full_bleed",
-        "slide_height": "medium",
-        "slider_visual": "dots",
-        "auto_rotate": true,
-        "change_slides_speed": 7,
-        "show_text_below": true,
-        "accessibility_info": "Témoignages de nos clients"
+        "image": "shopify://shop_images/livraison-fleurs-rive-sud-testemonial.jpg",
+        "mobile_image": "shopify://shop_images/livraison-fleurs-rive-sud-testemonial-mobile.jpg",
+        "image_overlay_opacity": 55,
+        "heading": "Ce que disent nos clients",
+        "heading_tag": "h2",
+        "heading_size": "h1",
+        "columns_desktop": "3",
+        "padding_top": 56,
+        "padding_bottom": 64
       }
     },
     "faq_n3Jygz": {
